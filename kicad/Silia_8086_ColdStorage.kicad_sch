@@ -6,8 +6,8 @@
 	(paper "A0")
 	(title_block
 		(title "Silia 8086 3-Unit Cold-Storage Monitor & Alarm")
-		(date "2026-11-26")
-		(rev "v4.1")
+		(date "2026-11-30")
+		(rev "v4.2")
 		(company "Group Silia (Montesiat, Silay, Castroverde) — USC CpE 3104")
 	)
 	(lib_symbols
@@ -1566,6 +1566,335 @@
 						)
 					)
 					(number "28"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Silia:74LS00"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+						(bold yes)
+					)
+				)
+			)
+			(property "Value" "74LS00"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "74LS00_0_1"
+				(rectangle
+					(start -10.16 15.24)
+					(end 10.16 -12.7)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "74LS00_1_1"
+				(pin input line
+					(at -15.24 10.16 0)
+					(length 5.08)
+					(name "1A"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 7.62 0)
+					(length 5.08)
+					(name "1B"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 12.7 180)
+					(length 5.08)
+					(name "1Y"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 5.08 0)
+					(length 5.08)
+					(name "2A"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 5.08)
+					(name "2B"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 10.16 180)
+					(length 5.08)
+					(name "2Y"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 -10.16 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(name "3Y"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 0 0)
+					(length 5.08)
+					(name "3A"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -2.54 0)
+					(length 5.08)
+					(name "3B"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 5.08 180)
+					(length 5.08)
+					(name "4Y"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -5.08 0)
+					(length 5.08)
+					(name "4A"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -7.62 0)
+					(length 5.08)
+					(name "4B"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 0.889 0.889)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 12.7 0)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "14"
 						(effects
 							(font
 								(size 0.889 0.889)
@@ -10392,6 +10721,172 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Silia:SW_PUSH_H"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "S"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.016 1.016)
+					)
+				)
+			)
+			(property "Value" "BUTTON"
+				(at 0 -2.286 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.016 1.016)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_PUSH_H_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 1.27) (xy 2.032 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 2.54) (xy 1.016 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SW_PUSH_H_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Silia:SW_SPST_H"
 			(pin_numbers
 				(hide yes)
@@ -10583,17 +11078,15 @@
 		)
 		(uuid "46c47828-246b-4eef-8dd8-e191d3de0d40")
 	)
-	(rectangle
-		(start 336.55 15.24)
-		(end 624.84 198.12)
+	(polyline
+		(pts
+			(xy 336.55 15.24) (xy 624.84 15.24) (xy 624.84 137.16) (xy 713.74 137.16) (xy 713.74 198.12) (xy 336.55 198.12) (xy 336.55 15.24)
+		)
 		(stroke
 			(width 0.254)
 			(type dash)
 		)
-		(fill
-			(type none)
-		)
-		(uuid "a22a67b7-6c1f-4ab8-8a64-6d0106a0b774")
+		(uuid "0d7c8e81-7d42-420a-a2eb-00db960fe3c9")
 	)
 	(rectangle
 		(start 934.72 15.24)
@@ -10630,7 +11123,7 @@
 		)
 		(uuid "14573ed0-83fb-4fd0-99d7-50af8aefff0a")
 	)
-	(text "   * Door sensors: SW_DOOR1..3 + 10k -> LM393; BZ1 = SOUNDER (5V, 2.0 kHz BUZZ_GATE); U22 MOT=GND (Intel)."
+	(text "   * U22 DS12887 MOT=+5V (Motorola) + U29 74LS00 (RTC_DS=~(/RD&/WR), RTC_RW=~DT/R); S1 momentary ACK; 40ms IR1 polling."
 		(exclude_from_sim no)
 		(at 944.88 375.92 0)
 		(effects
@@ -10757,7 +11250,7 @@
 		)
 		(uuid "62671c04-ffc0-446e-8de7-c8d27df41ab8")
 	)
-	(text "   * i8086.DLL auto-resets at t=0; active-HIGH RESET=GND, READY=+5V, MN/MX=+5V."
+	(text "   * i8086.DLL auto-resets at t=0 (RESET=GND, READY=+5V, MN/MX=+5V); ADC0804 sim INTCLK=1, CLK=64k (PCB RC 10k/150pF)."
 		(exclude_from_sim no)
 		(at 944.88 350.52 0)
 		(effects
@@ -10768,7 +11261,7 @@
 		)
 		(uuid "66e6ebdc-3328-4ace-809a-23888cd5c44f")
 	)
-	(text "     * Shared VREF/2 = 1.280 V (R5 5.6k + RV1 2k; PCB requires LM358 buffer) -> 1.0 C/LSB"
+	(text "     * Shared VREF/2 = 1.280 V (R5 5.6k + RV1 2k PCB/buf; Proteus R9 7.6k + RV2 2k @ 70%) -> 1.0 C/LSB"
 		(exclude_from_sim no)
 		(at 944.88 299.72 0)
 		(effects
@@ -10835,7 +11328,7 @@
 		)
 		(uuid "97cba366-2531-4675-917a-66a3bf597776")
 	)
-	(text "   * U10/U25 RESET=GND (sim only); CLK2 (2.5 MHz) -> U14; LEDs R13-15/R21-23 = 1k; Q1-Q4 10k pull-downs."
+	(text "   * PIT Mode 3 (C0 /250=100Hz, C1 /4=25Hz/40ms, sw /25=1.000s); C2 Mode 0 steady-HIGH OUT2 -> BUZZ_GATE -> active 5V BZ1."
 		(exclude_from_sim no)
 		(at 944.88 363.22 0)
 		(effects
@@ -10880,7 +11373,7 @@
 		)
 		(uuid "cff207ea-cb9d-4821-b264-bddd9c413937")
 	)
-	(text "     * U13C (+12V, LM35/A/C): -VS +1.29V (D4/D5 + R_FRZ3 4.7k + R4 18k); VIN- = 0.984V (10k/2.45k)"
+	(text "     * U13C (+12V, LM35/A/C): -VS +1.29V (D4/D5 + R_FRZ3 4.7k + R4 18k); VIN- = 0.987V (10k/2.46k)"
 		(exclude_from_sim no)
 		(at 944.88 287.02 0)
 		(effects
@@ -10913,7 +11406,7 @@
 		)
 		(uuid "e1d9008c-0c04-4b21-af44-d793751249bd")
 	)
-	(text "   /Y2 (90H-96H) : U14 8253A    (100Hz -> 1.000Hz IR1; 2.0kHz Buzzer)"
+	(text "   /Y2 (90H-96H) : U14 8253A    (Mode 3 25Hz/40ms -> 1.000s IR1; Mode 0 steady-HIGH OUT2)"
 		(exclude_from_sim no)
 		(at 944.88 147.32 0)
 		(effects
@@ -10924,7 +11417,7 @@
 		)
 		(uuid "eb1aa87f-632e-4b5b-a28a-e6e5f2316531")
 	)
-	(text "   * Clock: Simulated at 2 MHz (i8086.DLL CLOCK_EXT=0); target 5 MHz via 8284A (15 MHz XTAL, 2.5 MHz PCLK)."
+	(text "   * Clock: Simulated at 500 kHz (i8086.DLL CLOCK_EXT=0) & CLK2 25 kHz; target 5 MHz via 8284A (15 MHz XTAL, 2.5 MHz PCLK)."
 		(exclude_from_sim no)
 		(at 944.88 337.82 0)
 		(effects
@@ -11048,12 +11541,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "45229e2f-4204-4943-8259-6a353beb89c1")
-	)
-	(junction
-		(at 434.34 166.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4ac1a85a-3c20-4d6b-aa19-7e01fb49fdf5")
 	)
 	(junction
 		(at 720.09 115.57)
@@ -14566,16 +15053,6 @@
 	)
 	(wire
 		(pts
-			(xy 434.34 163.83) (xy 434.34 166.37)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-		)
-		(uuid "22b97bd3-c89f-4915-984f-abfa2a602270")
-	)
-	(wire
-		(pts
 			(xy 196.85 121.92) (xy 228.6 121.92)
 		)
 		(stroke
@@ -14736,7 +15213,7 @@
 	)
 	(wire
 		(pts
-			(xy 429.26 163.83) (xy 434.34 163.83)
+			(xy 429.26 163.83) (xy 436.88 163.83)
 		)
 		(stroke
 			(width 0.2032)
@@ -23851,7 +24328,7 @@
 			)
 		)
 	)
-	(global_label "/RD"
+	(global_label "RTC_DS"
 		(shape input)
 		(at 383.54 179.07 180)
 		(fields_autoplaced yes)
@@ -24265,7 +24742,7 @@
 			)
 		)
 	)
-	(global_label "/WR"
+	(global_label "RTC_RW"
 		(shape input)
 		(at 383.54 181.61 180)
 		(fields_autoplaced yes)
@@ -30995,7 +31472,7 @@
 				)
 			)
 		)
-		(property "Value" "2.5MHz"
+		(property "Value" "25kHz Sim / 2.5MHz Target"
 			(at 59.69 96.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34136,7 +34613,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SOUNDER (5V)"
+		(property "Value" "BUZZER (5V DC, 800Hz)"
 			(at 220.98 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39892,7 +40369,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "2.45k"
+		(property "Value" "2.46k"
 			(at 566.46 361.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41839,7 +42316,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Silia:SW_SPST_H")
+		(lib_id "Silia:SW_PUSH_H")
 		(at 87.63 325.12 0)
 		(unit 1)
 		(body_style 1)
@@ -41850,7 +42327,7 @@
 		(dnp no)
 		(uuid "d5e13eeb-7b63-424a-bc13-f4a9b8724c74")
 		(property "Reference" "S1"
-			(at 87.63 322.32 0)
+			(at 87.63 321.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -41860,7 +42337,7 @@
 				)
 			)
 		)
-		(property "Value" "ACK"
+		(property "Value" "ACK (Momentary)"
 			(at 87.63 327.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43705,7 +44182,7 @@
 				)
 			)
 		)
-		(property "Value" "8086 (5MHz Target / 2MHz Sim)"
+		(property "Value" "8086 (5MHz Target / 500kHz Sim)"
 			(at 63.5 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46460,6 +46937,693 @@
 			(justify left)
 		)
 		(uuid "6fd70e63-13c7-4546-9f89-293a4808c353")
+	)
+	(junction
+		(at 640.08 170.18)
+		(diameter 0.889)
+		(color 0 0 0 0)
+		(uuid "611ce1a1-643b-417a-ac40-a247a8515206")
+	)
+	(junction
+		(at 640.08 172.72)
+		(diameter 0.889)
+		(color 0 0 0 0)
+		(uuid "34fa6aaf-a3fc-46a5-8826-7776161c76cb")
+	)
+	(junction
+		(at 640.08 175.26)
+		(diameter 0.889)
+		(color 0 0 0 0)
+		(uuid "a88cd04a-83b1-4146-9877-ab5edc8dca4d")
+	)
+	(junction
+		(at 640.08 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d2a4ff02-5388-4534-b026-0c3349953596")
+	)
+	(no_connect
+		(at 675.64 160.02)
+		(uuid "db2f7fb7-703d-46ca-9d1e-e3eeff59ecdb")
+	)
+	(no_connect
+		(at 675.64 162.56)
+		(uuid "07a10277-d39e-4802-827c-b24628e7ef87")
+	)
+	(wire
+		(pts
+			(xy 645.16 154.94) (xy 640.08 154.94)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "61e08657-0d6d-47bb-9378-a87418c4810c")
+	)
+	(wire
+		(pts
+			(xy 645.16 157.48) (xy 635 157.48)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "34a71f02-46d9-4578-b6c8-3b77b7cfcfbf")
+	)
+	(wire
+		(pts
+			(xy 645.16 160.02) (xy 635 160.02)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "7a717777-842e-4b38-8642-a6d7936f1060")
+	)
+	(wire
+		(pts
+			(xy 645.16 162.56) (xy 635 162.56)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "ce8c9458-e717-4427-87fb-6a77c18d72b0")
+	)
+	(wire
+		(pts
+			(xy 645.16 165.1) (xy 635 165.1)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "0b8942b0-2e20-49bd-a70b-7eff8c6a9819")
+	)
+	(wire
+		(pts
+			(xy 645.16 167.64) (xy 640.08 167.64)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "207ad7ca-3a17-4be1-8bf1-ab0534596ec3")
+	)
+	(wire
+		(pts
+			(xy 645.16 170.18) (xy 640.08 170.18)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "4bb797c6-ba90-4d46-9f5d-e84c9ce78b41")
+	)
+	(wire
+		(pts
+			(xy 645.16 172.72) (xy 640.08 172.72)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "685467a1-b519-454d-8309-d240b50812e6")
+	)
+	(wire
+		(pts
+			(xy 645.16 175.26) (xy 640.08 175.26)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "631c5047-a605-48b7-8051-629aa9bba991")
+	)
+	(wire
+		(pts
+			(xy 645.16 177.8) (xy 640.08 177.8)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "8aaec2d0-3778-48f5-8c86-50e017614f2f")
+	)
+	(wire
+		(pts
+			(xy 640.08 167.64) (xy 640.08 170.18)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "f1380ab0-5abd-46ff-971f-f961acf25e4d")
+	)
+	(wire
+		(pts
+			(xy 640.08 170.18) (xy 640.08 172.72)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "4a6d329d-72e4-4653-ba52-f1b8430f809a")
+	)
+	(wire
+		(pts
+			(xy 640.08 172.72) (xy 640.08 175.26)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "777a3c79-d432-44b4-947a-353f3acb5f1f")
+	)
+	(wire
+		(pts
+			(xy 640.08 175.26) (xy 640.08 177.8)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "da8aa5d6-cad0-4f33-b725-0d19335a2c7d")
+	)
+	(wire
+		(pts
+			(xy 675.64 154.94) (xy 685.8 154.94)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "a10ab98c-62c9-477a-8226-1e4e1233295f")
+	)
+	(wire
+		(pts
+			(xy 675.64 157.48) (xy 685.8 157.48)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+		)
+		(uuid "b4c5fee2-179a-4d7e-aa31-a4294797bf8b")
+	)
+	(global_label "/RD"
+		(shape input)
+		(at 635 157.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify right)
+		)
+		(uuid "36951f46-3717-4afa-b860-b9ca91346c4b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 635 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "/WR"
+		(shape input)
+		(at 635 160.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify right)
+		)
+		(uuid "965567bb-33d5-4e0a-b269-aa5e90ae0dad")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 635 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "DT/R"
+		(shape input)
+		(at 635 162.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify right)
+		)
+		(uuid "6f6e61fe-9bed-45c7-a87a-336d91fc5829")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 635 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "DT/R"
+		(shape input)
+		(at 635 165.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify right)
+		)
+		(uuid "f9f0ce9a-102d-406e-b8e5-4fcc41269871")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 635 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "RTC_DS"
+		(shape output)
+		(at 685.8 154.94 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify left)
+		)
+		(uuid "bb6b1ca5-a300-4dd0-b4af-be8afd0250cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 685.8 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "RTC_RW"
+		(shape output)
+		(at 685.8 157.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify left)
+		)
+		(uuid "37ec46d2-ad1f-436c-b4e1-ba17f8777ffb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 685.8 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Silia:74LS00")
+		(at 660.4 167.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d2c31b74-be79-445d-b338-41767ef2a4b0")
+		(property "Reference" "U29"
+			(at 660.4 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.397 1.397)
+					(bold yes)
+				)
+			)
+		)
+		(property "Value" "74LS00 (RTC MOTOROLA GLUE)"
+			(at 660.4 182.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 660.4 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 660.4 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 660.4 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c4223714-4455-4475-acb6-c13bff1e80ad")
+		)
+		(pin "2"
+			(uuid "6efdc508-8e49-4dea-b5c6-794fcd2f719e")
+		)
+		(pin "3"
+			(uuid "740eb993-57be-44a1-94a0-91832db23c09")
+		)
+		(pin "4"
+			(uuid "4dea036f-41a0-41a9-8e6e-75cd421a8528")
+		)
+		(pin "5"
+			(uuid "37bf64cf-5579-4757-91b9-b324f0524a29")
+		)
+		(pin "6"
+			(uuid "1a698834-09b4-4188-b9c7-31e2c42db3d5")
+		)
+		(pin "7"
+			(uuid "793d1c72-26f8-4726-ac25-88a198a4cbdc")
+		)
+		(pin "8"
+			(uuid "9dfc0a22-aade-48fd-8dc6-6563220303bd")
+		)
+		(pin "9"
+			(uuid "e911a447-8101-4655-a19d-ffc5c1d315e3")
+		)
+		(pin "10"
+			(uuid "6715190e-756c-4e07-9581-b18b70066a19")
+		)
+		(pin "11"
+			(uuid "ec3cab9c-4ca8-4ea1-8a49-abef2cc0f320")
+		)
+		(pin "12"
+			(uuid "fec97999-25c4-4bab-9d25-29385078e3fa")
+		)
+		(pin "13"
+			(uuid "9c7bf691-8217-4e21-9e7b-82e736a6370d")
+		)
+		(pin "14"
+			(uuid "2fd9492a-f87a-49d3-9f02-a980586dbb9f")
+		)
+		(instances
+			(project "Silia_8086_ColdStorage"
+				(path "/ea3a792c-ea30-4b4c-80b0-51e5755ab548"
+					(reference "U29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Silia:+5V")
+		(at 640.08 154.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "65492a04-0b25-4e9c-ab06-03486a92b460")
+		(property "Reference" "#PWR126"
+			(at 640.08 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 640.08 151.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.889 0.889)
+					(bold yes)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 640.08 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 640.08 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 640.08 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3e733b7b-dd46-4f11-9785-c9014ea62779")
+		)
+		(instances
+			(project "Silia_8086_ColdStorage"
+				(path "/ea3a792c-ea30-4b4c-80b0-51e5755ab548"
+					(reference "#PWR126")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Silia:GND")
+		(at 640.08 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "93b457cb-f022-4396-9b67-f0d7ad0e2576")
+		(property "Reference" "#PWR127"
+			(at 640.08 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 640.08 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.889 0.889)
+					(bold yes)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 640.08 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 640.08 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 640.08 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2a470b25-68d3-442d-bbb0-c0aaf9bfe681")
+		)
+		(instances
+			(project "Silia_8086_ColdStorage"
+				(path "/ea3a792c-ea30-4b4c-80b0-51e5755ab548"
+					(reference "#PWR127")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Silia:+5V")
+		(at 436.88 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "263829a1-5ce5-4e21-bb49-74202573bf3c")
+		(property "Reference" "#PWR128"
+			(at 436.88 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 436.88 160.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.889 0.889)
+					(bold yes)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 436.88 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a3b663be-1026-47bf-8585-b322006a45b2")
+		)
+		(instances
+			(project "Silia_8086_ColdStorage"
+				(path "/ea3a792c-ea30-4b4c-80b0-51e5755ab548"
+					(reference "#PWR128")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "   * Rev v4.2 (2026-11-30): U29 74LS00 Motorola RTC glue (MOT=+5V, ~DT/R), R_FRZ2 2.46k, active 5V BZ1, 500kHz/25kHz/Mode3/Mode0 sync."
+		(exclude_from_sim no)
+		(at 944.88 548.64 0)
+		(effects
+			(font
+				(size 1.52 1.52)
+			)
+			(justify left)
+		)
+		(uuid "946fa53c-02ac-4f76-9dc9-1f192420fde9")
 	)
 	(sheet_instances
 		(path "/"
