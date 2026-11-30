@@ -6,7 +6,7 @@
 ;
 ; Main Features:
 ; - 3-channel temperature monitoring (Unit 1: +2..+8 C, Unit 2: +1..+4 C,
-;   Unit 3: -20..0 C) with hysteresis cooling relay control.
+;   Unit 3: -20..0 C) with hysteresis (on >= thigh, off <= max(thigh-2, tlow)).
 ; - Door open detection, configurable alarm grace timer, and audible/visual
 ;   alerts with acknowledge silence.
 ; - DS12887 RTC timekeeping and NVRAM storage for configuration and circular
@@ -17,29 +17,29 @@
         .8086
 
 ; ports (74LS138, 80h-BFh)
-ppi1_pa     equ 080h    ; keypad + /ack
+ppi1_pa     equ 080h    ; pa0..3=kpd, pa4=da, pa5=/ack
 ppi1_pb     equ 082h    ; lcd data
-ppi1_pc     equ 084h    ; lcd ctrl + buzzer + sys leds
+ppi1_pc     equ 084h    ; pc0=rs, pc1=e, pc3=buzz, pc4..6=g/y/r
 ppi1_ctrl   equ 086h
 
-adc1_port   equ 088h
-adc2_port   equ 0b0h
-adc3_port   equ 0b8h    ; unit 3 (-30 offset)
+adc1_port   equ 088h    ; unit 1 (+2..+8 c)
+adc2_port   equ 0b0h    ; unit 2 (+1..+4 c)
+adc3_port   equ 0b8h    ; unit 3 (-20..0 c, -30 offset)
 
-pit_c0      equ 090h
-pit_c1      equ 092h
-pit_c2      equ 094h
+pit_c0      equ 090h    ; 25 khz / 250 = 100 hz (mode 3)
+pit_c1      equ 092h    ; 100 hz / 4 = 25 hz -> ir1 (mode 3, sw /25 = 1 hz)
+pit_c2      equ 094h    ; mode 0 count 1 -> steady high out2 for dc buz1
 pit_ctrl    equ 096h
 
-pic_cmd     equ 098h
-pic_data    equ 09ah
+pic_cmd     equ 098h    ; icw4=01h, specific eoi 60h-63h
+pic_data    equ 09ah    ; vectors 20h-23h (ir0..ir3)
 
-rtc_idx     equ 0a0h
-rtc_data    equ 0a2h
+rtc_idx     equ 0a0h    ; ds12887 index (as)
+rtc_data    equ 0a2h    ; ds12887 data (/cs)
 
-ppi2_pa     equ 0a8h    ; door sensors
-ppi2_pb     equ 0aah    ; cooling relays
-ppi2_pc     equ 0ach    ; unit leds
+ppi2_pa     equ 0a8h    ; pa0..2=doors (1=open)
+ppi2_pb     equ 0aah    ; pb0..2=cooling relays (1=on)
+ppi2_pc     equ 0ach    ; pc0..2=unit alarm leds
 ppi2_ctrl   equ 0aeh
 
 ; consts
@@ -82,7 +82,7 @@ grace_cnt   db 0, 0, 0
         even
 out_secs    dw 0, 0, 0
 
-; nvram config mirror (18 bytes)
+; nvram config mirror (0eh-1fh = 18b cfg; 20h-7fh = 12 x 8b logs)
 cfg_magic0  db 'S'
 cfg_magic1  db 'I'
 grace_lim   db 10
@@ -93,7 +93,7 @@ tlow        db 2, 1, -20
 thigh       db 8, 4, 0
 cfg_rsvd    db 0, 0, 0
 
-; ints, adc, and ui flahgs
+; ints, adc, and ui flags
 adc_chan    db 0
 adc_busy    db 0
 tick_25hz   db 25
@@ -201,6 +201,7 @@ start:
         mov ppi1_pc_shd, al
 
         ; pit c2 steady high para sa buzzer
+        ; mode 0 count 1 -> out2 stays high so pc3 gates clean dc to buz1
         mov al, 0b0h
         out pit_ctrl, al
         mov al, 01h
@@ -257,6 +258,7 @@ ivt_fill_lp:
         in al, adc3_port
 
         ; PIT C0 = 100 Hz, PIT C1 = 25 Hz (40 ms tick). ayaw usba, sakto na ni
+        ; mode 3 avoids proteus 8253a mode 2 n+1 drift; init late to avoid boot tick
         mov al, 36h
         out pit_ctrl, al
         mov al, 0fah
@@ -461,6 +463,7 @@ adc_eoi:
 isr_ir0_adc endp
 
 ; 25Hz tick (40ms), diri pud ipoll ang ack ug door para di ma-miss. Idouble check lng
+; verified: sets ack_dirty/door_dirty only; foreground updates ppi1_pc_shd (no race)
 isr_ir1_1hz proc far
         push ax
         push bx
@@ -843,9 +846,11 @@ wait_uip_lp:
         ret
 rtc_wait_uip endp
 
+; convert al (0..99) to packed bcd in al (preserves ah, bx, cx)
 bin_to_bcd proc near
         push bx
         push cx
+        mov ch, ah
         cmp al, 99
         jbe b2b_ok
         mov al, 99
@@ -856,6 +861,7 @@ b2b_ok:
         mov cl, 4
         shl al, cl
         or al, ah
+        mov ah, ch
         pop cx
         pop bx
         ret
@@ -900,6 +906,7 @@ rrt_read:
 rtc_read_time endp
 
 ; force 24h bcd format sa ds12887 para di magkagubot ang oras
+; set reg 0bh=82h (set=1, 24h bcd) before writing converted regs, then 02h
 rtc_init_cfg proc near
         push ax
         push bx
