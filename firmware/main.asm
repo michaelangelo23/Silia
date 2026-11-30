@@ -1,8 +1,8 @@
 ;====================================================================
 ; Silia 8086 3-Unit Cold-Storage Temperature Monitor & Alarm
 ; Processor: Intel 8086 (Minimum Mode)
-; Clock:     Simulated at 2 MHz; target hardware 5 MHz via 8284A (15 MHz XTAL, 2.5 MHz PCLK)
-;            Software delays sized for 5 MHz worst case.
+; Clock:     Simulated at 500 kHz CPU / 25 kHz PCLK_2M5 (low CPU load);
+;            delays & PIT divisors tuned for 500 kHz CPU / 25 kHz PIT.
 ; Compiler:  MASM 6.14 (ml.exe /c /Zd /Zi + link16.exe /CODEVIEW)
 ;
 ; Firmware features & fixes:
@@ -11,18 +11,25 @@
 ;    to isr_dummy before installing IR0..IR3 (20h-23h).
 ; 2. Early 8259A PIC init with ICW4=01h (normal EOI matching Specific
 ;    EOIs 60h-63h) and OCW1=0FFh -> 0F0h after IVT & peripherals ready.
+;    PIT C0/C1 use Mode 3 (36h/76h, N0=250, N1=4) for exact 25.000 Hz
+;    (40.000 ms, sw /25 = exact 1.000 s, avoiding Proteus 8253A Mode 2
+;    N+1 off-by-one), initialized right before PIC unmask; PIT C2 uses
+;    Mode 0 (0B0h, count 1) for steady-HIGH OUT2 driving DC BUZ1 cleanly.
 ; 3. DS12887 RTC 12-hr/binary -> 24-hr BCD safe conversion in
-;    rtc_init_cfg (fixes 92:10:31 PM BCD bug under Proteus AUTOINIT=1)
-;    plus atomic UIP-safe rtc_read_time and NVRAM bounds validation.
-; 4. Immediate LCD refresh via ui_dirty on keypad/door events, instant
-;    update_outputs on ACK (PA5), door open (IR2), and menu reset.
+;    rtc_init_cfg (switches Reg 0Bh=82h before writing 24-hr BCD regs,
+;    then Reg 0Bh=02h) plus atomic UIP-safe rtc_read_time & NVRAM checks.
+; 4. 40 ms IR1 ISR polling of SW1 (PA5 active-low falling edge ->
+;    ack_dirty) and SW_DOOR1..3 (PA0..2 vs door_prev -> door_dirty,
+;    instant multi-door & door-close clear + ack_silence reset when all
+;    alarms clear), keeping all ppi1_pc_shd writes strictly in foreground.
 ; 5. Clock-independent ~1-2 s non-blocking "ACCESS DENIED!" hold via
 ;    1 Hz tick counter (pin_err_cnt) with queued-key flush.
 ; 6. ACK falling-edge + active-alarm guard (ack_prev), word-aligned
-;    out_secs, 25-pass RTC POR wait, 3x 38h LCD reset with >= 15 ms
-;    lead-in, adc_valid pre-first-sample guard, ADC startup dummy reads
-;    plus R1 adc_busy/adc_chan watchdog at 1 Hz kick, NVRAM limit bounds
-;    check (nvram_bounds_check), UIP re-check retry in rtc_read_time,
+;    out_secs, 3-pass RTC POR wait, 3x 38h LCD reset with >= 15 ms
+;    lead-in, trimmed delay_short (cx=2, >10x HD44780 37 us at 500 kHz),
+;    adc_valid pre-first-sample guard, ADC startup dummy reads plus R1
+;    adc_busy/adc_chan watchdog at 1 Hz kick, NVRAM limit bounds check
+;    (nvram_bounds_check), UIP re-check retry in rtc_read_time,
 ;    need_log cause mask, and isr_dummy ISR-checked EOI.
 ;    Cooling hysteresis: ON >= thigh, OFF <= max(thigh - 2, tlow) (1 C
 ;    integer hold band at thigh - 1; defaults OFF +6/+2/-2 C).
@@ -47,9 +54,9 @@ adc1_port   equ 088h        ; unit 1 (vaccine fridge +2..+8 c)
 adc2_port   equ 0b0h        ; unit 2 (fresh chiller +1..+4 c)
 adc3_port   equ 0b8h        ; unit 3 (freezer       -20..0 c, offset -30 c)
 
-pit_c0      equ 090h        ; 2.5 mhz / 25000 (61a8h) = 100.0 hz
-pit_c1      equ 092h        ; 100 hz  / 100   (0064h) = 1.000 hz -> pic ir1
-pit_c2      equ 094h        ; 2.5 mhz / 1250  (04e2h) = 2.0 khz  -> buzzer
+pit_c0      equ 090h        ; mode 3: 25 khz / 250 (00fah) = 100.0 hz -> out0 -> clk1
+pit_c1      equ 092h        ; mode 3: 100 hz / 4   (0004h) = 25.0 hz (40 ms) -> ir1 (sw /25 = 1.000 hz)
+pit_c2      equ 094h        ; mode 0: count 1 (0001h) -> steady high out2 for dc buzzer
 pit_ctrl    equ 096h
 
 pic_cmd     equ 098h        ; icw1=13h, ocw2=60h-63h (specific eoi)
@@ -126,9 +133,11 @@ cfg_rsvd    db 0, 0, 0
 ; interrupt / adc / ui flags
 adc_chan    db 0
 adc_busy    db 0                ; 1 = adc scan in progress (r1 watchdog)
+tick_25hz   db 25               ; software divider: 25 x 25 hz (40 ms) = 1.000 hz
 flag_1hz    db 0
 ack_silence db 0
 ack_prev    db 20h              ; previous pa5 level (20h = released, 0 = pressed)
+ack_dirty   db 0                ; 1 = ack pressed in ir1 isr, call update_outputs in foreground
 adc_valid   db 0, 0, 0          ; 1 = unit has completed its first adc sample
 relay_mask  db 0
 ppi1_pc_shd db 0                ; shadow register for ppi1 port c
@@ -138,7 +147,8 @@ stat_page   db 0                ; # key cycles 0..3
 log_view_ix db 0
 edit_unit   db 0
 ui_dirty    db 0                ; 1 = refresh lcd immediately
-door_dirty  db 0                ; 1 = door ir2 fired, update outputs+lcd
+door_dirty  db 0                ; 1 = door state changed (ir2 or 40 ms poll), update outputs+lcd
+door_prev   db 0                ; previous ppi2_pa bits 0..2 mask for 40 ms change detection
 pin_err_cnt db 0                ; 1 hz tick hold for "ACCESS DENIED!"
 edit_lo_tmp db 0                ; uncommitted working copy of tlow[edit_unit]
 edit_hi_tmp db 0                ; uncommitted working copy of thigh[edit_unit]
@@ -230,29 +240,14 @@ start:
         out ppi2_pc, al
         mov ppi1_pc_shd, al
 
-        ; 2. initialize 8253a pit
-        ; counter 0: mode 3, 2.5 mhz / 25000 (61a8h) = 100.0 hz
-        mov al, 36h
+        ; 2. initialize 8253a pit counter 2 early (25 khz pclk_2m5)
+        ; counter 2: mode 0, count 1 (0001h) -> out2 settles steady high in <= 40 us
+        ;            so pc3 (buzz_en) gates dc buzzer cleanly with zero switching
+        mov al, 0b0h
         out pit_ctrl, al
-        mov al, 0a8h
-        out pit_c0, al
-        mov al, 61h
-        out pit_c0, al
-
-        ; counter 1: mode 2, 100 hz / 100 (0064h) = 1.000 hz -> ir1
-        mov al, 74h
-        out pit_ctrl, al
-        mov al, 64h
-        out pit_c1, al
-        mov al, 00h
-        out pit_c1, al
-
-        ; counter 2: mode 3, 2.5 mhz / 1250 (04e2h) = 2.0 khz -> buzzer
-        mov al, 0b6h
-        out pit_ctrl, al
-        mov al, 0e2h
+        mov al, 01h
         out pit_c2, al
-        mov al, 04h
+        mov al, 00h
         out pit_c2, al
 
         ; 3. initialize 20x4 lcd (lm044l) and show boot splash
@@ -266,8 +261,8 @@ start:
         mov si, offset str_boot2
         call lcd_puts
 
-        ; 4. wait past ds12887 200 ms power-on inhibit, then init rtc (24-hr bcd) & nvram
-        mov cx, 25              ; 25 x delay_long >= 170 ms + lcd init > 200 ms at 5 mhz
+        ; 4. short rtc power-on settle (3 x delay_long at 500 khz), then init rtc & nvram
+        mov cx, 3
 rtc_por_lp:
         call delay_long
         loop rtc_por_lp
@@ -305,13 +300,34 @@ ivt_fill_lp:
         in al, adc2_port
         in al, adc3_port
 
+        ; 5c. initialize 8253a pit counter 0 & 1 right before pic unmask (no stale boot ir1)
+        ; counter 0: mode 3, 25 khz / 250 (00fah) = 100.000 hz -> out0 -> clk1
+        mov al, 36h
+        out pit_ctrl, al
+        mov al, 0fah
+        out pit_c0, al
+        mov al, 00h
+        out pit_c0, al
+
+        ; counter 1: mode 3, 100 hz / 4 (0004h) = 25.000 hz (40.000 ms) -> ir1 (sw /25 = 1.000 hz)
+        mov al, 76h
+        out pit_ctrl, al
+        mov al, 04h
+        out pit_c1, al
+        mov al, 00h
+        out pit_c1, al
+
         ; 6. unmask ir0..ir3 on 8259a pic (ir4..ir7 remain masked)
         mov al, 0f0h            ; ocw1: unmask ir0..ir3, mask ir4..ir7
         out pic_data, al
 
-        ; initial door read, initial LED/relay output state, and first adc kick
+        ; initial ack/door read, initial LED/relay output state, and first adc kick
+        in al, ppi1_pa
+        and al, 20h
+        mov ack_prev, al
         in al, ppi2_pa
         and al, 07h
+        mov door_prev, al
         call update_doors
         call update_relays
         call update_outputs
@@ -325,32 +341,20 @@ ivt_fill_lp:
 ; FOREGROUND SUPERLOOP
 ;--------------------------------------------------------------------
 main_loop:
-        ; 1. ack push-button (pa5 active low): act only on a falling edge while
-        ;    an alarm is latched, so a latched/held sw1 cannot mask future alarms
-        in al, ppi1_pa
-        and al, 20h
-        mov ah, ack_prev
-        mov ack_prev, al
-        or al, al
-        jnz skip_ack            ; released -> no event
-        or ah, ah
-        jz skip_ack             ; was already low (held/latched) -> no edge
-        mov al, alarm_act[0]
-        or al, alarm_act[1]
-        or al, alarm_act[2]
-        jz skip_ack             ; no latched alarm -> ignore press
-        cmp ack_silence, 0
-        jne skip_ack
-        mov ack_silence, 1
+        ; 1. handle immediate ack silence flagged by 40 ms ir1 isr
+        ;    (all ppi1_pc_shd writes remain strictly in foreground -> no lcd race)
+        cmp ack_dirty, 0
+        je skip_ack_imm
+        mov ack_dirty, 0
         call update_outputs     ; silence buzzer immediately on ack press
-skip_ack:
+skip_ack_imm:
 
-        ; 2. handle immediate door-open irq response
+        ; 2. handle immediate door state change (ir2 or 40 ms poll)
         cmp door_dirty, 0
         je skip_door_imm
         mov door_dirty, 0
-        call update_outputs     ; update yellow + per-unit led immediately
-        mov ui_dirty, 1         ; show DOR status on lcd immediately
+        call update_outputs     ; update yellow/red/buzzer + per-unit leds immediately
+        mov ui_dirty, 1         ; show DOR/OK status on lcd immediately
 skip_door_imm:
 
         ; 3. process pending keypad events (sets ui_dirty on any ui change)
@@ -392,9 +396,27 @@ adc_kick_ok:
 
 chk_ui_dirty:
         cmp ui_dirty, 0
-        je main_loop
+        je chk_idle_hlt
         mov ui_dirty, 0
         call refresh_lcd
+        jmp main_loop
+
+chk_idle_hlt:
+        ; atomic sleep: avoid busy-wait spinning on 8086 bus between interrupts
+        cli
+        mov al, door_dirty
+        or al, ack_dirty
+        or al, flag_1hz
+        or al, ui_dirty
+        jnz wake_now
+        mov al, key_tail
+        cmp al, key_head
+        jne wake_now
+        sti                     ; 8086 1-instruction interrupt shadow -> atomic sti+hlt
+        hlt                     ; sleep with zero bus cycles until next irq (<= 40 ms)
+        jmp main_loop
+wake_now:
+        sti
         jmp main_loop
 
 ;====================================================================
@@ -505,7 +527,9 @@ adc_eoi:
 isr_ir0_adc endp
 
 ;--------------------------------------------------------------------
-; ir1 (type 21h): 1 hz deterministic tick from 8253a out1
+; ir1 (type 21h): 25 hz (40 ms) tick from 8253a out1 (sw /25 -> exact 1.000 hz)
+; Fast-polls SW1 (PA5 ACK) and SW_DOOR1..3 (PA0..2) every 40 ms so no
+; clicks, multi-door opens, or door-closes are missed during HLT or LCD draw.
 ;--------------------------------------------------------------------
 isr_ir1_1hz proc far
         push ax
@@ -518,14 +542,65 @@ isr_ir1_1hz proc far
         mov ax, data
         mov ds, ax
 
-        mov flag_1hz, 1
+        ; 1. fast poll SW1 ack push-button (pa5 active-low falling edge)
+        in al, ppi1_pa
+        and al, 20h
+        mov ah, ack_prev
+        mov ack_prev, al
+        or al, al
+        jnz ir1_chk_door        ; released (pa5=1) -> no event
+        or ah, ah
+        jz ir1_chk_door         ; already low (held/latched) -> no edge
+        mov al, alarm_act[0]
+        or al, alarm_act[1]
+        or al, alarm_act[2]
+        jz ir1_chk_door         ; no latched alarm -> ignore press
+        cmp ack_silence, 0
+        jne ir1_chk_door
+        mov ack_silence, 1
+        mov ack_dirty, 1        ; foreground calls update_outputs immediately
 
-        ; refresh door comparator inputs (handles multi-door & door-close states)
+ir1_chk_door:
+        ; 2. fast poll SW_DOOR1..3 (ppi2_pa bits 0..2, active-high)
         in al, ppi2_pa
         and al, 07h
+        cmp al, door_prev
+        je ir1_chk_1hz
+        mov door_prev, al
         call update_doors
+        mov door_dirty, 1
 
-        ; update per-unit grace & alarm latch state
+        ; immediately clear grace/alarm for any unit now 100% fault-free
+        xor bx, bx
+ir1_dclr_lp:
+        mov al, excur_flag[bx]
+        or al, door_open[bx]
+        jnz ir1_dclr_nxt
+        mov grace_cnt[bx], 0
+        mov alarm_act[bx], 0
+        mov logged_flg[bx], 0
+ir1_dclr_nxt:
+        inc bx
+        cmp bx, 3
+        jb ir1_dclr_lp
+
+        ; if no alarms remain latched, clear ack_silence so future alarms sound
+        mov al, alarm_act[0]
+        or al, alarm_act[1]
+        or al, alarm_act[2]
+        jnz ir1_chk_1hz
+        mov ack_silence, 0
+
+ir1_chk_1hz:
+        dec tick_25hz
+        jz ir1_do_1hz           ; 25 x 40 ms = exact 1.000 s
+        jmp ir1_eoi
+ir1_do_1hz:
+        mov tick_25hz, 25
+
+        mov flag_1hz, 1
+
+        ; update per-unit grace & alarm latch state (door_open already fresh above)
         xor bx, bx
         mov cx, 3
 tick_loop:
@@ -571,6 +646,14 @@ tick_next:
         inc bx
         loop tick_loop
 
+        ; if no alarms remain latched after 1 hz update, clear ack_silence
+        mov al, alarm_act[0]
+        or al, alarm_act[1]
+        or al, alarm_act[2]
+        jnz ir1_do_outsec
+        mov ack_silence, 0
+
+ir1_do_outsec:
         ; increment word out_secs (clamped at 5999 = 99:59) for each faulted unit
         xor bx, bx
         xor si, si
@@ -587,6 +670,7 @@ outsec_nxt:
         add si, 2
         loop outsec_lp
 
+ir1_eoi:
         mov al, 61h             ; specific eoi for ir1
         out pic_cmd, al
 
@@ -611,6 +695,7 @@ isr_ir2_door proc far
 
         in al, ppi2_pa
         and al, 07h
+        mov door_prev, al
         call update_doors
         mov door_dirty, 1
 
@@ -802,7 +887,7 @@ sys_red:
         or al, led_red
         cmp ack_silence, 0
         jne write_pc
-        or al, buzz_bit         ; enable 2.0 khz buzzer
+        or al, buzz_bit         ; enable steady dc buzzer (out2 held high by pit c2 mode 0)
 
 write_pc:
         mov ppi1_pc_shd, al
@@ -938,7 +1023,7 @@ rtc_init_cfg proc near
         call rtc_read_reg
         mov bl, al
 
-        ; set SET=1 (bit 7) to inhibit updates during safe mode conversion
+        ; set SET=1 (bit 7) keeping original DM and 24/12 while reading registers
         or al, 80h
         mov ah, 0bh
         call rtc_write_reg
@@ -975,41 +1060,43 @@ rtc_bcd_pm:
         add al, 12h
         daa
 rtc_wr_hr:
+        mov bh, al              ; save converted 24-hr BCD hour
+        ; switch Reg 0Bh to SET=1, DM=0 (BCD), 24/12=1 BEFORE writing 24-hr hour
+        mov ah, 0bh
+        mov al, 82h
+        call rtc_write_reg
         mov ah, 04h
+        mov al, bh
         call rtc_write_reg
         jmp rtc_mode_24bcd
 
 rtc_conv_bin:
-        ; --- Binary mode (DM=1): convert sec/min/day/mon/yr and hr to 24-hr BCD ---
+        ; --- Binary mode (DM=1): read & convert all time/date regs to 24-hr BCD
+        ;     in scratch buffer log_rec[0..5] BEFORE switching Reg 0Bh to 82h ---
         mov al, 00h
         call rtc_read_reg
         call bin_to_bcd
-        mov ah, 00h
-        call rtc_write_reg
+        mov log_rec[0], al      ; sec
 
         mov al, 02h
         call rtc_read_reg
         call bin_to_bcd
-        mov ah, 02h
-        call rtc_write_reg
+        mov log_rec[1], al      ; min
 
         mov al, 07h
         call rtc_read_reg
         call bin_to_bcd
-        mov ah, 07h
-        call rtc_write_reg
+        mov log_rec[2], al      ; day
 
         mov al, 08h
         call rtc_read_reg
         call bin_to_bcd
-        mov ah, 08h
-        call rtc_write_reg
+        mov log_rec[3], al      ; mon
 
         mov al, 09h
         call rtc_read_reg
         call bin_to_bcd
-        mov ah, 09h
-        call rtc_write_reg
+        mov log_rec[4], al      ; yr
 
         ; convert hours (reg 04h) from binary (12-hr or 24-hr) to 24-hr BCD
         mov al, 04h
@@ -1033,7 +1120,30 @@ rtc_bin_pm:
         add al, 12
 rtc_bin_hr_bcd:
         call bin_to_bcd
+        mov log_rec[5], al      ; hr
+
+        ; switch Reg 0Bh to SET=1, DM=0 (BCD), 24/12=1 BEFORE writing BCD regs
+        mov ah, 0bh
+        mov al, 82h
+        call rtc_write_reg
+
+        mov ah, 00h
+        mov al, log_rec[0]
+        call rtc_write_reg
+        mov ah, 02h
+        mov al, log_rec[1]
+        call rtc_write_reg
+        mov ah, 07h
+        mov al, log_rec[2]
+        call rtc_write_reg
+        mov ah, 08h
+        mov al, log_rec[3]
+        call rtc_write_reg
+        mov ah, 09h
+        mov al, log_rec[4]
+        call rtc_write_reg
         mov ah, 04h
+        mov al, log_rec[5]
         call rtc_write_reg
 
 rtc_mode_24bcd:
@@ -1532,7 +1642,7 @@ process_keypad endp
 
 delay_short proc near
         push cx
-        mov cx, 160
+        mov cx, 2               ; ~0.45 ms total in lcd_data at 500 khz (>= 37 us hd44780 cmd)
 ds_lp:  loop ds_lp
         pop cx
         ret
@@ -1540,7 +1650,7 @@ delay_short endp
 
 delay_long proc near
         push cx
-        mov cx, 2000
+        mov cx, 250             ; ~8.5 ms at 500 khz (>= 1.52 ms clear / 4.1 ms init)
 dl_lp:  loop dl_lp
         pop cx
         ret
