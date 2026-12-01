@@ -83,13 +83,9 @@ A `74LS138` 3-to-8 decoder (`U8` in Proteus, `U9` in KiCad) maps even isolated I
 
 [![Proteus 9.2 Simulation Schematic](assets/proteus_schematic.png)](proteus/FinalProject.pdf)
 
-Click the preview above to open the vector PDF ([proteus/FinalProject.pdf](proteus/FinalProject.pdf)).
-
 ### KiCad 10.0 Hardware Schematic (Rev v4.2)
 
 [![KiCad 10.0 Hardware Schematic Rev v4.2](assets/kicad_schematic_v4.2.png)](kicad/Silia_8086_ColdStorage.pdf)
-
-Compacted `840 x 482 mm` schematic with `0` ERC errors — click to open the vector PDF ([kicad/Silia_8086_ColdStorage.pdf](kicad/Silia_8086_ColdStorage.pdf)).
 
 ### 20x4 LCD Interface and UI State Machine
 
