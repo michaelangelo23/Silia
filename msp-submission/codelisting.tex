@@ -1,0 +1,102 @@
+\documentclass[letterpaper]{article}
+
+\usepackage{fontspec}
+\usepackage[
+  letterpaper,
+  left=0.5in,
+  right=0.5in,
+  top=0.6in,
+  bottom=0.6in,
+  headheight=19pt,
+  headsep=7pt,
+  footskip=16pt
+]{geometry}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% Load real Windows Arial Narrow TTF family explicitly
+\setmainfont{Arial Narrow}[
+  Path = C:/Windows/Fonts/,
+  Extension = .TTF,
+  UprightFont = ARIALN,
+  BoldFont = ARIALNB,
+  ItalicFont = ARIALNI,
+  BoldItalicFont = ARIALNBI
+]
+\setmonofont{Arial Narrow}[
+  Path = C:/Windows/Fonts/,
+  Extension = .TTF,
+  UprightFont = ARIALN,
+  BoldFont = ARIALNB,
+  ItalicFont = ARIALNI,
+  BoldItalicFont = ARIALNBI,
+  Ligatures = {NoRequired,NoCommon,NoContextual}
+]
+
+% Exact 8.0pt (8bp = 8.00 PDF pt) Arial Narrow body font with crisp 9.2bp leading
+\renewcommand{\normalsize}{\fontsize{8bp}{9.2bp}\selectfont}
+\normalsize
+
+% Zero-padded 4-digit right-aligned line numbers (0001..2060)
+\newcommand{\fourdigit}[1]{%
+  \ifnum#1<10 000\else
+  \ifnum#1<100 00\else
+  \ifnum#1<1000 0\fi\fi\fi
+  \number#1%
+}
+\renewcommand{\thelstnumber}{\fourdigit{\value{lstnumber}}}
+
+% Two-column spacing and vertical divider rule
+\setlength{\columnsep}{0.22in}
+\setlength{\columnseprule}{0.4pt}
+\renewcommand{\columnseprulecolor}{\color[gray]{0.65}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedcolumns
+
+% Running header and footer in exact 8.0pt Arial Narrow
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\fontsize{8bp}{9.2bp}\selectfont\textbf{Group Silia - Intel 8086 Cold-Storage Monitor | Program Listing (main.asm)}}
+\fancyfoot[L]{\fontsize{8bp}{9.2bp}\selectfont CpE 3104 Microprocessors}
+\fancyfoot[R]{\fontsize{8bp}{9.2bp}\selectfont Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color[gray]{0.55}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color[gray]{0.55}\leaders\hrule height \footrulewidth\hfill}}
+
+% Verbatim listing settings: pure 8.0pt Arial Narrow, preserved indentation, safe column wrapping
+% ActualText preserves ASCII semicolon (U+003B) over ARIALN.TTF shared-glyph U+037E ToUnicode quirk
+\newcommand{\asciisemi}{\special{pdf:literal /Span << /ActualText (;) >> BDC};\special{pdf:literal EMC}}
+\lstset{
+  basicstyle=\ttfamily\fontsize{8bp}{9.2bp}\selectfont\color{black},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  showspaces=false,
+  showtabs=false,
+  numbers=left,
+  numberstyle=\ttfamily\fontsize{8bp}{9.2bp}\selectfont\color[gray]{0.45},
+  numbersep=5pt,
+  xleftmargin=21pt,
+  stepnumber=1,
+  firstnumber=1,
+  numberblanklines=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  breakautoindent=true,
+  breakindent=10pt,
+  aboveskip=0pt,
+  belowskip=0pt,
+  lineskip=0pt,
+  literate={;}{{\asciisemi}}1 {=}{{=}}1
+}
+
+\begin{document}
+\begin{multicols}{2}
+\lstinputlisting{../firmware/main.asm}
+\end{multicols}
+\end{document}

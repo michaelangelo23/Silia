@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Silia-MSP" version="24.7.17">
+  <diagram id="silia-fig1-sysblock" name="System Block Diagram">
+    <mxGraphModel dx="1500" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="680" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cpu" value="&lt;b&gt;Intel 8086 CPU (Min. Mode)&lt;/b&gt;&lt;br/&gt;U1 | 500 kHz Sim / 5 MHz Target&lt;br/&gt;MN/MX = +5V&lt;br/&gt;AD0-AD15, A16-A19, /BHE&lt;br/&gt;ALE, /RD, /WR, M/IO, DT/R, /DEN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=2.4;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="25" width="235" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="busbuf" value="&lt;b&gt;Bus Latches &amp;amp; Transceivers&lt;/b&gt;&lt;br/&gt;Addr / BHE: 3x 74LS373 (ALE)&lt;br/&gt;Data D0-D15: 2x 74LS245&lt;br/&gt;Controlled by DT/R &amp;amp; /DEN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="295" y="25" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mem" value="&lt;b&gt;Memory &amp;amp; Mem. Decoder&lt;/b&gt;&lt;br/&gt;2x 2764 EPROM (16 KB, FC000h-FFFFFh)&lt;br/&gt;2x 6264 SRAM (16 KB, 00000h-03FFFh)&lt;br/&gt;Decoder: 74LS138 (M/IO = 1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="555" y="25" width="265" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="iodec" value="&lt;b&gt;I/O Address Decoder&lt;/b&gt;&lt;br/&gt;74LS138 (M/IO=0, A7=1, A6=0, A0=0)&lt;br/&gt;Even Ports 80h-BFh (D0-D7)&lt;br/&gt;Chip Selects: /Y0 - /Y7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="860" y="25" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rtc" value="&lt;b&gt;DS12887 RTC + NVRAM (A0h-A2h)&lt;/b&gt;&lt;br/&gt;MOT = +5V (Motorola Bus Mode)&lt;br/&gt;Glue: 74LS00 / 74LS02 / 74LS04&lt;br/&gt;AS (A0h), /CS (A2h), DS, RW = ~DT/R&lt;br/&gt;18B Config + 12x8B Excursion Logs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="25" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sysbus" value="&lt;b&gt;8086 SYSTEM BUS:  A0-A19  |  D0-D15 (Low Bank D0-D7 for Even I/O)  |  /RD, /WR, M/IO, /Y0-/Y7&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=12;strokeWidth=2.4;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="190" width="1460" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="adc" value="&lt;b&gt;3x ADC0804 (8-bit SAR)&lt;/b&gt;&lt;br/&gt;Ports: 88h (U1), B0h (U2), B8h (U3)&lt;br/&gt;1.0 C/LSB (VFS = 2.560 V)&lt;br/&gt;64 kHz Sim / 606 kHz PCB RC&lt;br/&gt;/INTR1..3 -&gt; 74LS08 + 74LS04" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="268" width="225" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="pic" value="&lt;b&gt;8259A PIC (98h-9Ah, /Y3)&lt;/b&gt;&lt;br/&gt;Single Edge-Trig, Vec 20h-23h&lt;br/&gt;IR0: ADC EOC | IR1: 25 Hz PIT&lt;br/&gt;IR2: Door OR | IR3: Keypad DA&lt;br/&gt;Specific EOI (60h-63h)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="295" y="268" width="220" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="pit" value="&lt;b&gt;8253A PIT (90h-96h, /Y2)&lt;/b&gt;&lt;br/&gt;CLK2: 25 kHz Sim / 2.5 MHz PCB&lt;br/&gt;C0 (M3 /250): 100 Hz&lt;br/&gt;C1 (M3 /4): 25 Hz (40 ms) -&gt; IR1&lt;br/&gt;C2 (M0): Steady HIGH OUT2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="575" y="268" width="225" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="ppi1" value="&lt;b&gt;8255A PPI #1 (80h-86h, /Y0)&lt;/b&gt;&lt;br/&gt;PA0-3: KPD | PA4: DA | PA5: /ACK&lt;br/&gt;PB0-7: LCD Data | PC0-1: RS, E&lt;br/&gt;PC3: Buzzer En (ppi1_pc_shd)&lt;br/&gt;PC4-6: Global G / Y / R LEDs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="835" y="268" width="305" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="ppi2" value="&lt;b&gt;8255A PPI #2 (A8h-AEh, /Y5)&lt;/b&gt;&lt;br/&gt;PA0-2: Door States 1-3 (In)&lt;br/&gt;PB0-2: Cooling Relays 1-3 (Out)&lt;br/&gt;PC0-2: Unit 1-3 Red LEDs (Out)&lt;br/&gt;CW = 90h (Port A In, B/C Out)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="268" width="300" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="lm35" value="&lt;b&gt;Analog Inputs (3x LM35)&lt;/b&gt;&lt;br/&gt;U1/U2: Direct (10 mV/C)&lt;br/&gt;U3: 2x 1N4148 + 10k/2.46k&lt;br/&gt;Offset (-30..+70 C, +12V PCB)&lt;br/&gt;Shared VREF/2 = 1.280 V" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="505" width="225" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="kpd_ack" value="&lt;b&gt;Keypad &amp;amp; ACK Inputs&lt;/b&gt;&lt;br/&gt;3x4 Keypad + MM74C922&lt;br/&gt;Code -&gt; PA0-3 | DA -&gt; PA4 &amp;amp; IR3&lt;br/&gt;Momentary ACK Pushbutton&lt;br/&gt;Active-Low (10k) -&gt; PA5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="270" y="505" width="225" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="buzzer" value="&lt;b&gt;5V DC Buzzer (BUZ1)&lt;/b&gt;&lt;br/&gt;Active 800 Hz Buzzer&lt;br/&gt;74LS08 AND Gate:&lt;br/&gt;PIT OUT2 (HIGH) AND PC3&lt;br/&gt;2N2222A NPN Driver" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="520" y="505" width="195" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lcd" value="&lt;b&gt;LM044L 20x4 LCD&lt;/b&gt;&lt;br/&gt;8-Bit Write-Only (R/W=GND)&lt;br/&gt;Data: PPI #1 PB0-PB7&lt;br/&gt;Ctrl: PC0 (RS), PC1 (E)&lt;br/&gt;5-Mode Telemetry &amp;amp; Admin UI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="740" y="505" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="leds" value="&lt;b&gt;6x Status LEDs&lt;/b&gt;&lt;br/&gt;Global Green / Yellow / Red&lt;br/&gt;(PPI #1 PC4-PC6)&lt;br/&gt;Unit 1-3 Red Alarm LEDs&lt;br/&gt;(PPI #2 PC0-PC2)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="965" y="505" width="165" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="relays" value="&lt;b&gt;3x 12V Relays&lt;/b&gt;&lt;br/&gt;Cooling Units 1-3 (RL1-3)&lt;br/&gt;2N2222A + 1N4007&lt;br/&gt;Driven by PPI #2 PB0-2&lt;br/&gt;Hysteresis Control" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="505" width="150" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="doors" value="&lt;b&gt;3x Door Sensors&lt;/b&gt;&lt;br/&gt;Door SW + LM393 Comp.&lt;br/&gt;Active-HIGH when Open&lt;br/&gt;74LS32 OR Tree -&gt; IR2&lt;br/&gt;States -&gt; PPI #2 PA0-2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="505" width="150" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cpu_buf" value="AD, Ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=2.0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="cpu" target="busbuf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_buf_bus" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=2.4;exitX=0.5;exitY=1;entryX=0.264;entryY=0;" edge="1" parent="1" source="busbuf" target="sysbus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mem_bus" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=2.2;exitX=0.5;exitY=1;entryX=0.457;entryY=0;" edge="1" parent="1" source="mem" target="sysbus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_iodec_bus" value="/Y0-/Y7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=none;strokeWidth=1.8;exitX=0.5;exitY=1;entryX=0.658;entryY=0;" edge="1" parent="1" source="iodec" target="sysbus">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="28" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rtc_bus" value="/Y4 (A0h/A2h)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=2.0;exitX=0.5;exitY=1;entryX=0.884;entryY=0;" edge="1" parent="1" source="rtc" target="sysbus">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bus_adc" value="/Y1,/Y6,/Y7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=1.8;exitX=0.077;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sysbus" target="adc">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bus_pic" value="/Y3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=1.8;exitX=0.264;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sysbus" target="pic">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bus_pit" value="/Y2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=1.8;exitX=0.457;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sysbus" target="pit">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bus_ppi1" value="/Y0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=1.8;exitX=0.663;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sysbus" target="ppi1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bus_ppi2" value="/Y5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;strokeWidth=1.8;exitX=0.897;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sysbus" target="ppi2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pic_cpu" value="INT / /INTA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;startArrow=classic;startFill=1;dashed=1;dashPattern=5 3;strokeWidth=1.4;exitX=0;exitY=0.20;entryX=0.5;entryY=1;" edge="1" parent="1" source="pic" target="cpu">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="272" y="294" />
+              <mxPoint x="272" y="165" />
+              <mxPoint x="138" y="165" />
+            </Array>
+            <mxPoint x="-24" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_adc_pic" value="IR0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=1;exitY=0.62;entryX=0;entryY=0.62;" edge="1" parent="1" source="adc" target="pic">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pit_pic" value="IR1 (25Hz)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0;exitY=0.50;entryX=1;entryY=0.50;" edge="1" parent="1" source="pit" target="pic">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lm35_adc" value="V_TEMP1..3, VREF/2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="lm35" target="adc">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_kpd_pic" value="IR3 (DA)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.329;exitY=0;entryX=0.223;entryY=1;" edge="1" parent="1" source="kpd_ack" target="pic">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-32" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_door_pic" value="IR2 (Door OR)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.22;exitY=0;entryX=0.65;entryY=1;" edge="1" parent="1" source="doors" target="pic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1363" y="422" />
+              <mxPoint x="438" y="422" />
+            </Array>
+            <mxPoint x="-240" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_kpd_ppi1" value="PA0-5 (KPD, DA, /ACK)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.72;exitY=0;entryX=0.07;entryY=1;" edge="1" parent="1" source="kpd_ack" target="ppi1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="432" y="448" />
+              <mxPoint x="856" y="448" />
+            </Array>
+            <mxPoint x="35" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pit_buz" value="OUT2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.138;exitY=1;entryX=0.441;entryY=0;" edge="1" parent="1" source="pit" target="buzzer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-24" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ppi1_buz" value="PC3 (Buzz En)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.148;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="ppi1" target="buzzer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="474" />
+              <mxPoint x="666" y="474" />
+            </Array>
+            <mxPoint x="10" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ppi1_lcd" value="PB0-7, RS/E" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.292;exitY=1;entryX=0.920;entryY=0;" edge="1" parent="1" source="ppi1" target="lcd">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="36" y="30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ppi1_led" value="PC4-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.639;exitY=1;entryX=0.394;entryY=0;" edge="1" parent="1" source="ppi1" target="leds">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ppi2_led" value="PC0-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.08;exitY=1;entryX=0.818;entryY=0;" edge="1" parent="1" source="ppi2" target="leds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1204" y="474" />
+              <mxPoint x="1100" y="474" />
+            </Array>
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ppi2_rly" value="PB0-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.220;exitY=1;entryX=0.607;entryY=0;" edge="1" parent="1" source="ppi2" target="relays">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_door_ppi2" value="PA0-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;strokeWidth=1.4;strokeWidth=1.5;exitX=0.653;exitY=0;entryX=0.827;entryY=1;" edge="1" parent="1" source="doors" target="ppi2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="26" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,72 @@
+%%{init: {
+  "theme": "base",
+  "flowchart": {
+    "curve": "linear",
+    "nodeSpacing": 24,
+    "rankSpacing": 24,
+    "htmlLabels": true,
+    "padding": 12,
+    "useMaxWidth": false
+  },
+  "themeVariables": {
+    "primaryColor": "#ffffff",
+    "primaryBorderColor": "#000000",
+    "primaryTextColor": "#000000",
+    "secondaryColor": "#ffffff",
+    "secondaryBorderColor": "#000000",
+    "secondaryTextColor": "#000000",
+    "tertiaryColor": "#ffffff",
+    "tertiaryBorderColor": "#000000",
+    "tertiaryTextColor": "#000000",
+    "lineColor": "#000000",
+    "textColor": "#000000",
+    "clusterBkg": "#ffffff",
+    "clusterBorder": "#000000",
+    "edgeLabelBackground": "#ffffff",
+    "background": "#ffffff",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": "14px"
+  }
+}}%%
+flowchart TD
+    classDef bw fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.6px
+    classDef bwBold fill:#ffffff,stroke:#000000,color:#000000,stroke-width:2.4px
+    classDef bwDec fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.6px
+
+    subgraph ISRS["Hardware Interrupt Sources (8259A Vectors 20h-23h, Specific EOI)"]
+        direction LR
+        IR0["<b>IR0: isr_ir0_adc (Vec 20h)</b><br/>ADC EOC round-robin (88h->B0h->B8h)<br/>U3 -30 C offset; update tcurr,<br/>tmin/tmax, excur_flag; EOI 60h"]
+        IR1["<b>IR1: isr_ir1_1hz (Vec 21h, 25 Hz / 40 ms)</b><br/>Poll ACK (PA5) -> ack_dirty<br/>Poll Doors (PA0-2) -> door_dirty<br/>/25 -> 1 Hz: flag_1hz, grace_cnt,<br/>alarm_act, need_log, out_secs; EOI 61h"]
+        IR2["<b>IR2: isr_ir2_door (Vec 22h)</b><br/>Door open rising-edge IRQ<br/>Read PPI #2 PA0-2 -> door_open<br/>Set door_dirty = 1; EOI 62h"]
+        IR3["<b>IR3: isr_ir3_keypad (Vec 23h)</b><br/>MM74C922 DA key strobe<br/>Read PPI #1 PA0-3 -> ASCII<br/>Push 16-byte key_buf; EOI 63h"]
+    end
+
+    SH["<b>Shared 6264 SRAM State &amp; ISR-to-Foreground Handoff Flags</b><br/>Telemetry &amp; Faults: tcurr[3], tmin/tmax[3], excur_flag[3], door_open[3], grace_cnt[3], alarm_act[3], need_log[3], out_secs[3]<br/>Dirty Flags &amp; Queue: ack_dirty | door_dirty | flag_1hz | ui_dirty | key_buf[16] (key_head / key_tail)"]
+
+    subgraph FG["Foreground Event Loop (main_loop - Programmed I/O)"]
+        direction TB
+        IMM["<b>1. Immediate Event Dispatch</b><br/>ack_dirty -> update_outputs | door_dirty -> update_outputs + ui_dirty = 1<br/>process_keypad -> drain key_buf[16] into 5-mode UI FSM"]
+        CHK1{"flag_1hz == 1?"}
+        SVC1["<b>2. 1 Hz Periodic Service (1.000 s)</b><br/>pin_err_cnt timeout; ADC stall watchdog + kick ADC1 (88h)<br/>update_relays (hysteresis -> PPI #2 PB0-2)<br/>update_outputs (via ppi1_pc_shd -> G/Y/R LEDs, Buzzer, Unit LEDs)<br/>process_nvram_logs &amp; rtc_read_time (DS12887 A0h/A2h)<br/>refresh_lcd (LM044L 20x4) &amp; clear ui_dirty"]
+        CHKUI{"ui_dirty == 1?"}
+        REFUI["<b>3. UI Redraw</b><br/>Clear ui_dirty -> refresh_lcd<br/>(PPI #1 PB0-7, PC0=RS, PC1=E)"]
+        HLT["<b>4. Atomic Idle Sleep (chk_idle_hlt)</b><br/>CLI -> check door_dirty, ack_dirty, flag_1hz, ui_dirty &amp; key_tail==key_head<br/>If idle: STI; HLT (atomic shadow, zero missed IRQ) | Else: STI"]
+    end
+
+    IR0 --> SH
+    IR1 --> SH
+    IR2 --> SH
+    IR3 --> SH
+    SH --> IMM
+    IMM --> CHK1
+    CHK1 -- "Yes" --> SVC1
+    CHK1 -- "No" --> CHKUI
+    SVC1 -- "Loop" --> IMM
+    CHKUI -- "Yes" --> REFUI
+    CHKUI -- "No" --> HLT
+    REFUI -- "Loop" --> IMM
+    HLT -- "Wake on IR0-IR3" --> IMM
+
+    class IR0,IR1,IR2,IR3,SH,IMM,SVC1,REFUI bw
+    class CHK1,CHKUI bwDec
+    class HLT bwBold
