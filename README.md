@@ -1,5 +1,13 @@
 # 8086 3-Unit Cold-Storage Temperature Monitor
 
+![Processor](https://img.shields.io/badge/Processor-Intel%208086%20Min%20Mode-0068B5?style=flat-square&logo=intel&logoColor=white)
+![Firmware](https://img.shields.io/badge/Firmware-MASM%206.14%20(8086%20ASM)-4A5568?style=flat-square)
+![Simulation](https://img.shields.io/badge/Simulation-Proteus%209.2%20VSM-0F766E?style=flat-square)
+![Schematic](https://img.shields.io/badge/KiCad-10.0%20Rev%20v4.2-314CB0?style=flat-square&logo=kicad&logoColor=white)
+![ERC](https://img.shields.io/badge/KiCad%20ERC-0%20Errors-16A34A?style=flat-square)
+[![Release](https://img.shields.io/github/v/tag/michaelangelo23/Silia?label=Release&style=flat-square&color=111827)](https://github.com/michaelangelo23/Silia/releases)
+[![MSP Docs](https://img.shields.io/badge/MSP%20Docs-PDF-B91C1C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](msp-submission/MSP.PDF)
+
 - Group: Silia (USC CpE 3104 - Microprocessors)
 - Members: Aaron James Monte Siat, Heaven Harley Silay, Mickel Angelo Castroverde
 - Instructor: Engr. Marlowe Edgar Burce
@@ -16,6 +24,8 @@ Key hardware and firmware capabilities:
 - **Verified simulation and PCB schematic:** Pre-configured Proteus 9.2 VSM project (`500 kHz` CPU / `25 kHz` PIT / `64 kHz` internal ADC sim clocks) paired with a compacted KiCad 10.0 Rev `v4.2` schematic (`840 x 482 mm`, `0` ERC errors).
 
 For full theory, design calculations, and test results, see [msp-submission/MSP.PDF](msp-submission/MSP.PDF) and the `2,060`-line assembly listing in [msp-submission/codelisting.PDF](msp-submission/codelisting.PDF). See [GitHub Releases](https://github.com/michaelangelo23/Silia/releases) for the repository layout and release changelog.
+
+![High-Level System Block Diagram](assets/system_block_diagram.png)
 
 ## Cold-Storage Units
 
@@ -66,3 +76,29 @@ A `74LS138` 3-to-8 decoder (`U8` in Proteus, `U9` in KiCad) maps even isolated I
 | `8255A #2` (`A8H-AEH`, ctrl `90H`) | `PB0-PB2`, `PC0-PC2` (Out) | 12 V cooling relays `RL1-RL3` (`PB`, `1 = ON`), per-unit alert LEDs `U1-U3 OPEN` (`PC`) |
 | `8259A` (`98H-9AH`, `20H-23H`) | `IR0-IR3` | `IR0` combined ADC EOC, `IR1` `25 Hz` PIT (`40 ms` / `/25 = 1.000 s`), `IR2` ORed doors, `IR3` keypad `DA` |
 | `DS12887` Glue (`A0H-A2H`) | `U31` (Prot.) / `U29` (KiCad) | `MOT = +5 V`, `RTC_DS = ~(/RD & /WR)`, `RTC_RW = ~DT/R`, `RTC_AS` on `A0H` write |
+
+## Schematics and Software Diagrams
+
+### Proteus 9.2 Simulation Schematic
+
+[![Proteus 9.2 Simulation Schematic](assets/proteus_schematic.png)](proteus/FinalProject.pdf)
+
+Click the preview above to open the vector PDF ([proteus/FinalProject.pdf](proteus/FinalProject.pdf)).
+
+### KiCad 10.0 Hardware Schematic (Rev v4.2)
+
+[![KiCad 10.0 Hardware Schematic Rev v4.2](assets/kicad_schematic_v4.2.png)](kicad/Silia_8086_ColdStorage.pdf)
+
+Compacted `840 x 482 mm` schematic with `0` ERC errors — click to open the vector PDF ([kicad/Silia_8086_ColdStorage.pdf](kicad/Silia_8086_ColdStorage.pdf)).
+
+### 20x4 LCD Interface and UI State Machine
+
+| 20x4 LM044L LCD Screens | Operator Interface FSM |
+| :---: | :---: |
+| ![20x4 LM044L LCD Screen Layouts](assets/lcd_ui_screens.png) | ![Operator Interface Finite-State Machine](assets/ui_state_machine.png) |
+
+### Firmware Data Flow
+
+<p align="center">
+  <img src="assets/firmware_data_flow.png" alt="Firmware Interrupt and Foreground Data Flow" width="680">
+</p>
